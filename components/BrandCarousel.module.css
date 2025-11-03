@@ -1,0 +1,340 @@
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  background: var(--brand-carousel-bg);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 2rem 0;
+}
+
+.carouselTrack {
+  width: 100%;
+  overflow: hidden;
+}
+
+.carouselInner {
+  display: grid;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.brandCard {
+  padding: 0 1rem;
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brandButton {
+  width: 100%;
+  background: white;
+  border: 2px solid var(--brand-carousel-border);
+  border-radius: 12px;
+  padding: 1.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brandButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--brand-carousel-hover-color), #00d4ff);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.brandButton:hover,
+.brandButton:focus-visible {
+  transform: translateY(-8px) scale(1.05);
+  border-color: var(--brand-carousel-hover-color);
+  box-shadow: 0 12px 24px var(--brand-carousel-shadow);
+}
+
+.brandButton:hover::before,
+.brandButton:focus-visible::before {
+  opacity: 0.1;
+}
+
+.brandButton:focus-visible {
+  outline: 3px solid var(--brand-carousel-hover-color);
+  outline-offset: 2px;
+}
+
+.brandButton:active {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.logoWrapper {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.brandLogo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.brandButton:hover .brandLogo,
+.brandButton:focus-visible .brandLogo {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.brandName {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.brandButton:hover .brandName,
+.brandButton:focus-visible .brandName {
+  color: var(--brand-carousel-hover-color);
+}
+
+.brandDescription {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--brand-carousel-description-bg);
+  color: var(--brand-carousel-description-text);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brandDescription p {
+  margin: 0 0 0.75rem 0;
+}
+
+.brandLink {
+  display: inline-block;
+  color: #64b5f6;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.brandLink:hover,
+.brandLink:focus {
+  color: #42a5f5;
+  text-decoration: underline;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--brand-carousel-arrow-bg);
+  color: var(--brand-carousel-arrow-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navButton:hover:not(:disabled),
+.navButton:focus-visible {
+  background: var(--brand-carousel-arrow-hover-bg);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.navButton:focus-visible {
+  outline: 3px solid var(--brand-carousel-hover-color);
+  outline-offset: 2px;
+}
+
+.navButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.navButton:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.navButtonLeft {
+  left: 1rem;
+}
+
+.navButtonRight {
+  right: 1rem;
+}
+
+.indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: #d1d5db;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.indicator:hover,
+.indicator:focus-visible {
+  background: #9ca3af;
+  transform: scale(1.2);
+}
+
+.indicator:focus-visible {
+  outline: 2px solid var(--brand-carousel-hover-color);
+  outline-offset: 2px;
+}
+
+.indicatorActive {
+  background: var(--brand-carousel-hover-color);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.pausedIndicator {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@media (max-width: 1024px) {
+  .navButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navButtonLeft {
+    left: 0.5rem;
+  }
+
+  .navButtonRight {
+    right: 0.5rem;
+  }
+
+  .brandCard {
+    padding: 0 0.5rem;
+  }
+
+  .logoWrapper {
+    height: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel {
+    padding: 1.5rem 0;
+  }
+
+  .brandButton {
+    padding: 1rem 0.5rem;
+  }
+
+  .navButton {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logoWrapper {
+    height: 50px;
+  }
+
+  .brandName {
+    font-size: 0.8rem;
+  }
+
+  .brandDescription {
+    font-size: 0.8rem;
+    padding: 0.75rem;
+  }
+
+  .pausedIndicator {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carouselInner,
+  .brandButton,
+  .brandLogo,
+  .navButton {
+    transition: none;
+    animation: none;
+  }
+
+  .brandCard {
+    opacity: 1;
+    animation: none;
+  }
+}

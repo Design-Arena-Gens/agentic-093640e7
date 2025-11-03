@@ -1,0 +1,39 @@
+:root {
+  --brand-carousel-bg: #ffffff;
+  --brand-carousel-arrow-color: #333333;
+  --brand-carousel-arrow-bg: rgba(255, 255, 255, 0.95);
+  --brand-carousel-arrow-hover-bg: #ffffff;
+  --brand-carousel-hover-color: #007bff;
+  --brand-carousel-border: #e5e7eb;
+  --brand-carousel-description-bg: rgba(0, 0, 0, 0.9);
+  --brand-carousel-description-text: #ffffff;
+  --brand-carousel-shadow: rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
